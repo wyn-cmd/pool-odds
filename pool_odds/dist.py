@@ -129,6 +129,9 @@ def at_most(dist, target):
 
 
 def min_value(dist):
+    # empty input has no minimum, so fail clearly
+    if not dist:
+        raise ValueError("cannot find minimum value of an empty distribution")
     return min(dist)
 
 
