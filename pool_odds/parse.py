@@ -45,6 +45,9 @@ def parse(text):
     # Turn an expression into a Spec or raise ParseError with a plain reason.
     if text is None:
         raise ParseError("empty expression")
+    # reject long input before cleaning it up
+    if len(text) > 80:
+        raise ParseError("expression too long")
     cleaned = "".join(text.split()).lower()
     if not cleaned:
         raise ParseError("empty expression")
