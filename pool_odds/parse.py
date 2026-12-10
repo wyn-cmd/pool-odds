@@ -34,7 +34,8 @@ class Spec:
         parts = ["%dd%d" % (self.n, self.faces)]
         if self.explode:
             parts.append("!")
-        if self.keep != self.n:
+        # keep lowest of every die still needs its clause to round-trip
+        if self.keep != self.n or not self.highest:
             parts.append(("kh" if self.highest else "kl") + str(self.keep))
         if self.mod:
             parts.append("%+d" % self.mod)
