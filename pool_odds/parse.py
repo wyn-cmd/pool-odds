@@ -34,7 +34,7 @@ class Spec:
         parts = ["%dd%d" % (self.n, self.faces)]
         if self.explode:
             parts.append("!")
-        if self.keep != self.n:
+        if self.keep != self.n or not self.highest:
             parts.append(("kh" if self.highest else "kl") + str(self.keep))
         if self.mod:
             parts.append("%+d" % self.mod)
