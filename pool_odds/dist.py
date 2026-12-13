@@ -71,6 +71,9 @@ def explode(faces, limit=DEFAULT_EXPLODE_LIMIT):
 def _merge(state, value, keep, highest):
     # Insert a new die into the kept set and keep only the best (or worst)
     # `keep` values. The state is sorted so identical sets collapse in the DP.
+    # Reject non-positive keep counts so negative slices do not drop the tail.
+    if keep < 1:
+        raise ValueError("keep must be at least 1")
     seq = list(state)
     seq.append(value)
     seq.sort(reverse=highest)
