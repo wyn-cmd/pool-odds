@@ -31,6 +31,8 @@ def convolve(left, right):
 
 def scaled(dist, factor):
     # Multiply every probability by a constant. Used when mixing branches.
+    if factor < 0:
+        raise ValueError("scale factor cannot be negative")
     return {v: p * factor for v, p in dist.items()}
 
 
