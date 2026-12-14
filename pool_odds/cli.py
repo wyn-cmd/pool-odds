@@ -45,6 +45,8 @@ def as_dict(spec, table):
 
 def render_table(spec, table):
     # Human readable table of the mass and the tail at each outcome.
+    if not table:
+        raise ValueError("empty distribution cannot be rendered for %s" % spec.label())
     lines = [
         "expression: %s" % spec.label(),
         "mean: %.4f   stddev: %.4f   range: %d to %d"
