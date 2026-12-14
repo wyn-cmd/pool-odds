@@ -130,6 +130,8 @@ def at_least(dist, target):
 
 def at_most(dist, target):
     # Probability that the outcome is target or lower.
+    if not dist:
+        raise ValueError("cannot compute probability for an empty distribution")
     return sum((p for v, p in dist.items() if v <= target), Fraction(0))
 
 
